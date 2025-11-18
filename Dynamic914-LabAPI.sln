@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dynamic914-LabAPI", "Dynamic914-LabAPI\Dynamic914-LabAPI.csproj", "{C50F8C95-670D-4AB0-A064-6FDBDC789B7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dynamic914.Dependency-LabAPI", "Dynamic914.Dependency-LabAPI\Dynamic914.Dependency-LabAPI.csproj", "{99106A92-E2D4-4AFB-A056-08F7F1134B4B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C50F8C95-670D-4AB0-A064-6FDBDC789B7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C50F8C95-670D-4AB0-A064-6FDBDC789B7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C50F8C95-670D-4AB0-A064-6FDBDC789B7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C50F8C95-670D-4AB0-A064-6FDBDC789B7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{99106A92-E2D4-4AFB-A056-08F7F1134B4B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99106A92-E2D4-4AFB-A056-08F7F1134B4B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99106A92-E2D4-4AFB-A056-08F7F1134B4B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99106A92-E2D4-4AFB-A056-08F7F1134B4B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D519347F-B35A-45DF-BF95-4038EC2F4ED3}
+	EndGlobalSection
+EndGlobal

@@ -2,11 +2,11 @@
 Plugin for creating custom SCP-914 recipes.
 
 ## Installation guide
-Download the latest version of `Dynamic914-LabAPI.dll` and `Dynamic914.Dependency.dll` [here](https://github.com/TeamEXAngus/Dynamic914-LabAPI/releases).
+Download the latest version of `Dynamic914-LabAPI.dll` and `Dynamic914.Dependency-LabAPI.dll` [here](https://github.com/TeamEXAngus/Dynamic914-LabAPI/releases).
 
 Place `Dynamic914-LabAPI.dll` into your server's <ins>plugins</ins> folder.
 
-Place `Dynamic914-LabAPI.dll` into your server's <ins>dependencies</ins> folder.
+Place `Dynamic914.Dependency-LabAPI.dll` into your server's <ins>dependencies</ins> folder.
 
 ## For server owners
 View the example config [here](https://github.com/TeamEXAngus/Dynamic914-LabAPI/blob/master/example-config.json).

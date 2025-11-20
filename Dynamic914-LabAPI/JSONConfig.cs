@@ -22,11 +22,9 @@ namespace Dynamic914
             {
                 Logger.Warn("No config found. Generating config...");
                 Logger.Warn("Please restart the server after making any changes");
-                File.Create(configPath);
+                File.WriteAllText(configPath, DefaultConfig.DEFAULT_CONFIG);
                 return;
             }
-
-            File.OpenRead(configPath);
 
             var contents = File.ReadAllText(configPath);
             JObject root;

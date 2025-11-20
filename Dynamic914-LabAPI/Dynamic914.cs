@@ -17,7 +17,7 @@ namespace Dynamic914
 
         public override string Author => "TeamEXAngus";
 
-        public override Version Version => new Version(1, 0, 0);
+        public override Version Version => new Version(1, 1, 0);
 
         public override Version RequiredApiVersion => new Version(LabApiProperties.CompiledVersion);
 

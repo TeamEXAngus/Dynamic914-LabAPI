@@ -1,14 +1,15 @@
 ﻿using Dynamic914.Dependency;
+using LabApi.Events.CustomHandlers;
 using LabApi.Features.Console;
 using LabApi.Features.Wrappers;
 
-namespace Dynamic914.Handlers
+namespace Dynamic914
 {
-    internal partial class Handlers
+    internal partial class Handlers : CustomEventsHandler
     {
-        private bool BestRecipe(Item item, out Input recipe)
+        private bool BestRecipe(Item item, out Input? recipe)
         {
-            foreach (Input input in Dynamic914.Instance.JSONConfig.Recipes)
+            foreach (Input input in Dynamic914.Instance!.JSONConfig!.Recipes!)
             {
                 if (Dynamic914.Instance.Config.ShowDebugMessages)
                 {
@@ -26,9 +27,9 @@ namespace Dynamic914.Handlers
             return false;
         }
 
-        private bool BestRecipe(Pickup pickup, out Input recipe)
+        private bool BestRecipe(Pickup pickup, out Input? recipe)
         {
-            foreach (Input input in Dynamic914.Instance.JSONConfig.Recipes)
+            foreach (Input input in Dynamic914.Instance!.JSONConfig!.Recipes!)
             {
                 if (Dynamic914.Instance.Config.ShowDebugMessages)
                 {

@@ -25,7 +25,7 @@ namespace Dynamic914
                 {
                     Timing.CallDelayed(0.1f, () =>
                     {
-                        Pickup.Create(item, player.Position).Spawn();
+                        Pickup.Create(item, player.Position)!.Spawn();
                     });
                     continue;
                 }
@@ -38,11 +38,11 @@ namespace Dynamic914
         {
             foreach (var item in _items)
             {
-                Pickup.Create(item, position).Spawn();
+                Pickup.Create(item, position)!.Spawn();
             }
         }
 
-        public static OutputEntry Create(JToken value)
+        public static OutputEntry? Create(JToken value)
         {
             if (value.Type != JTokenType.Array)
             {
@@ -52,7 +52,7 @@ namespace Dynamic914
 
             var valueArray = value as JArray;
 
-            var itemCount = valueArray.Count;
+            var itemCount = valueArray!.Count;
 
             if (itemCount == 0)
             {
@@ -70,7 +70,7 @@ namespace Dynamic914
                     return null;
                 }
 
-                var strValue = (valueArray[i] as JValue).Value as string;
+                var strValue = (valueArray[i] as JValue)!.Value as string;
 
                 if (!Enum.TryParse(strValue, out ItemType type))
                 {

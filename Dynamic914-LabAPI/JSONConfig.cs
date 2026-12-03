@@ -8,7 +8,7 @@ namespace Dynamic914
 {
     public class JSONConfig
     {
-        internal List<Input> Recipes;
+        internal List<Input>? Recipes;
 
         private const string CONFIG_NAME = "config.json";
 
@@ -16,7 +16,7 @@ namespace Dynamic914
         {
             List<Input> unorderedRecipes = new();
 
-            var configPath = Path.Combine(PathManager.Configs.FullName, ServerStatic.ServerPort.ToString(), Dynamic914.Instance.Name, CONFIG_NAME);
+            var configPath = Path.Combine(PathManager.Configs.FullName, ServerStatic.ServerPort.ToString(), Dynamic914.Instance!.Name, CONFIG_NAME);
 
             if (!File.Exists(configPath))
             {
@@ -167,7 +167,7 @@ namespace Dynamic914
                     continue;
                 }
 
-                var input = Input.Create((type as JValue).Value as string, value, roughOutput, coarseOutput, oneToOneOutput, fineOutput, veryFineOutput);
+                var input = Input.Create(((type as JValue)!.Value as string)!, value, roughOutput, coarseOutput, oneToOneOutput, fineOutput, veryFineOutput);
 
                 if (input is null)
                 {

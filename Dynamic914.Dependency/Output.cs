@@ -9,7 +9,7 @@ namespace Dynamic914.Dependency
     {
         private readonly List<OutputEntry> _rolls;
 
-        private static Dictionary<string, Func<JToken, OutputEntry>> _factories = new();
+        private static Dictionary<string, Func<JToken, OutputEntry?>> _factories = new();
 
         private OutputEntry ChooseRandom()
         {
@@ -27,7 +27,7 @@ namespace Dynamic914.Dependency
             ChooseRandom().Spawn(position);
         }
 
-        public static Output Create(JArray rolls)
+        public static Output? Create(JArray rolls)
         {
             var rollsList = new List<OutputEntry>();
 
@@ -77,9 +77,9 @@ namespace Dynamic914.Dependency
                     return null;
                 }
 
-                long numRollsInt = (long)(numRolls as JValue).Value;
+                long numRollsInt = (long)(numRolls as JValue)!.Value!;
 
-                var roll = CreateRoll((type as JValue).Value as string, value);
+                var roll = CreateRoll(((type as JValue)!.Value as string)!, value);
 
                 if (roll is null)
                 {
@@ -102,7 +102,7 @@ namespace Dynamic914.Dependency
             return new Output(rollsList);
         }
 
-        private static OutputEntry CreateRoll(string type, JToken value)
+        private static OutputEntry? CreateRoll(string type, JToken value)
         {
             if (!_factories.ContainsKey(type))
             {
@@ -113,7 +113,7 @@ namespace Dynamic914.Dependency
             return _factories[type](value);
         }
 
-        public static void RegisterOutput(string type, Func<JToken, OutputEntry> factory)
+        public static void RegisterOutput(string type, Func<JToken, OutputEntry?> factory)
         {
             if (_factories.ContainsKey(type))
             {

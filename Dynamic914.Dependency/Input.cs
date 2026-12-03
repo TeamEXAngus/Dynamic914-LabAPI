@@ -7,7 +7,7 @@ namespace Dynamic914.Dependency
 {
     public abstract class Input
     {
-        private string _type;
+        private string? _type;
 
         private readonly Output _rough;
         private readonly Output _coarse;
@@ -21,7 +21,7 @@ namespace Dynamic914.Dependency
         public Output Fine { get => _fine; }
         public Output VeryFine { get => _veryFine; }
 
-        private static Dictionary<string, Func<JToken, Output, Output, Output, Output, Output, Input>> _factories = new();
+        private static Dictionary<string, Func<JToken, Output, Output, Output, Output, Output, Input?>> _factories = new();
 
         protected Input(Output rough, Output coarse, Output oneToOne, Output fine, Output veryFine)
         {
@@ -51,7 +51,7 @@ namespace Dynamic914.Dependency
             };
         }
 
-        public static void RegisterInput(string type, Func<JToken, Output, Output, Output, Output, Output, Input> factory)
+        public static void RegisterInput(string type, Func<JToken, Output, Output, Output, Output, Output, Input?> factory)
         {
             if (_factories.ContainsKey(type))
             {
@@ -62,7 +62,7 @@ namespace Dynamic914.Dependency
             _factories.Add(type, factory);
         }
 
-        public static Input Create(string type, JToken json, Output rough, Output coarse, Output oneToOne, Output fine, Output veryFine)
+        public static Input? Create(string type, JToken json, Output rough, Output coarse, Output oneToOne, Output fine, Output veryFine)
         {
             if (!_factories.ContainsKey(type))
             {
@@ -71,6 +71,13 @@ namespace Dynamic914.Dependency
             }
 
             var result = _factories[type](json, rough, coarse, oneToOne, fine, veryFine);
+
+            if(result is null)
+            {
+                Logger.Error($"Couldn't create Input of type \"{type}\" because the factory method returned null!");
+                return null;
+            }
+
             result._type = type;
             return result;
         }

@@ -44,7 +44,7 @@ namespace Dynamic914
             pickup.Spawn();
         }
 
-        public static OutputEntry Create(JToken value)
+        public static OutputEntry? Create(JToken value)
         {
             if (value.Type != JTokenType.String)
             {
@@ -52,7 +52,7 @@ namespace Dynamic914
                 return null;
             }
 
-            var strValue = (value as JValue).Value as string;
+            var strValue = (value as JValue)!.Value as string;
 
             if (!Enum.TryParse(strValue, out ItemType type))
             {

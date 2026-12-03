@@ -7,7 +7,7 @@ namespace Dynamic914
 {
     internal class InputItem : Input
     {
-        private ItemType _type;
+        private readonly ItemType _type;
 
         private InputItem(ItemType type, Output rough, Output coarse, Output oneToOne, Output fine, Output veryFine)
             : base(rough, coarse, oneToOne, fine, veryFine)
@@ -27,7 +27,7 @@ namespace Dynamic914
             return pickup.Type == _type;
         }
 
-        public static Input Create(JToken value, Output rough, Output coarse, Output oneToOne, Output fine, Output veryFine)
+        public static Input? Create(JToken value, Output rough, Output coarse, Output oneToOne, Output fine, Output veryFine)
         {
             if (value.Type != JTokenType.String)
             {
@@ -35,7 +35,7 @@ namespace Dynamic914
                 return null;
             }
 
-            var strValue = (value as JValue).Value as string;
+            var strValue = (value as JValue)!.Value as string;
 
             if (!Enum.TryParse(strValue, out ItemType type))
             {

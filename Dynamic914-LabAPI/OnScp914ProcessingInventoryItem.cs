@@ -1,19 +1,20 @@
 ﻿using Dynamic914.Dependency;
 using LabApi.Events.Arguments.Scp914Events;
+using LabApi.Events.CustomHandlers;
 using LabApi.Features.Console;
 
-namespace Dynamic914.Handlers
+namespace Dynamic914
 {
-    internal partial class Handlers
+    internal partial class Handlers : CustomEventsHandler
     {
-        public void ProcessingInventoryItem(Scp914ProcessingInventoryItemEventArgs ev)
+        public override void OnScp914ProcessingInventoryItem(Scp914ProcessingInventoryItemEventArgs ev)
         {
-            if (Dynamic914.Instance.Config.ShowDebugMessages)
+            if (Dynamic914.Instance!.Config.ShowDebugMessages)
             {
                 Logger.Debug($"914 processing intentory item of type {ev.Item.Type}");
             }
 
-            if (!BestRecipe(ev.Item, out Input recipe))
+            if (!BestRecipe(ev.Item, out Input? recipe))
             {
                 if (Dynamic914.Instance.Config.ShowDebugMessages)
                 {
@@ -30,7 +31,7 @@ namespace Dynamic914.Handlers
 
             ev.IsAllowed = false;
 
-            Output output = recipe.ForSetting(ev.KnobSetting);
+            Output output = recipe!.ForSetting(ev.KnobSetting);
 
             ev.Player.RemoveItem(ev.Item);
 

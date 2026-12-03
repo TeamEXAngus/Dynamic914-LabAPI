@@ -26,12 +26,12 @@ namespace Dynamic914
         {
             var ammoPickup = Pickup.Create(_ammoType, position) as AmmoPickup;
 
-            ammoPickup.Ammo = _amount;
+            ammoPickup!.Ammo = _amount;
 
             ammoPickup.Spawn();
         }
 
-        public static OutputEntry Create(JToken value)
+        public static OutputEntry? Create(JToken value)
         {
             if (value is not JObject valueObj)
             {
@@ -51,7 +51,7 @@ namespace Dynamic914
                 return null;
             }
 
-            var typeStr = (typeToken as JValue).Value as string;
+            var typeStr = (typeToken as JValue)!.Value as string;
 
             if (!Enum.TryParse(typeStr, out ItemType type))
             {
@@ -76,7 +76,7 @@ namespace Dynamic914
                 return null;
             }
 
-            var amount = (ushort)(long)(amountToken as JValue).Value;
+            var amount = (ushort)((amountToken as JValue)!.Value)!;
 
             return new OutputAmmo(type, amount);
         }

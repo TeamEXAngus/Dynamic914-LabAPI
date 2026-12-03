@@ -1,44 +1,43 @@
-﻿using LabApi.Events.Handlers;
-using LabApi.Features;
+﻿using LabApi.Features;
 using LabApi.Loader.Features.Plugins;
 using Dynamic914.Dependency;
 using LabApi.Loader.Features.Plugins.Enums;
 using InventorySystem;
 using Scp914.Processors;
 using LabApi.Features.Console;
+using LabApi.Events.CustomHandlers;
 
 namespace Dynamic914
 {
     public class Dynamic914 : Plugin<Config>
     {
-        public override string Name => "Dynamic 914";
+        public override string Name { get; } = "Dynamic 914";
 
-        public override string Description => "Allows for custom recipes in SCP-914";
+        public override string Description { get; } = "Allows for custom recipes in SCP-914";
 
-        public override string Author => "TeamEXAngus";
+        public override string Author { get; } = "TeamEXAngus";
 
-        public override Version Version => new Version(1, 1, 0);
+        public override Version Version { get; } = new Version(1, 1);
 
-        public override Version RequiredApiVersion => new Version(LabApiProperties.CompiledVersion);
+        public override Version RequiredApiVersion { get; } = new Version(LabApiProperties.CompiledVersion);
 
-        public override LoadPriority Priority => LoadPriority.Low;
+        public override LoadPriority Priority { get; } = LoadPriority.Low;
 
-        public static Dynamic914 Instance;
+        public static Dynamic914? Instance;
 
-        public JSONConfig JSONConfig;
+        public JSONConfig? JSONConfig;
 
-        private Handlers.Handlers Handlers;
+        private readonly Handlers EventHandlers = new();
 
         public override void Disable()
         {
-            Scp914Events.ProcessingInventoryItem -= Handlers.ProcessingInventoryItem;
-            Scp914Events.ProcessingPickup -= Handlers.ProcessingPickup;
-
+            CustomHandlersManager.UnregisterEventsHandler(EventHandlers);
             Instance = null;
         }
 
         public override void Enable()
         {
+            CustomHandlersManager.RegisterEventsHandler(EventHandlers);
             Instance = this;
 
             Input.RegisterInput("item", InputItem.Create);
@@ -49,11 +48,6 @@ namespace Dynamic914
 
             JSONConfig = new();
             JSONConfig.LoadRecipes();
-
-            Handlers = new();
-
-            Scp914Events.ProcessingInventoryItem += Handlers.ProcessingInventoryItem;
-            Scp914Events.ProcessingPickup += Handlers.ProcessingPickup;
 
             AddProcessorsForAllItemTypes();
         }
@@ -67,16 +61,20 @@ namespace Dynamic914
                     continue;
                 }
 
-                Logger.Debug($"Creating Scp914ItemProcessor for {kvp.Key}");
+                if (Config.ShowDebugMessages)
+                {
+                    Logger.Debug($"Creating Scp914ItemProcessor for {kvp.Key}");
+                }
 
                 var processor = kvp.Value.gameObject.AddComponent<StandardItemProcessor>();
-
+                
                 processor._roughOutputs = [kvp.Key];
                 processor._coarseOutputs = [kvp.Key];
                 processor._oneToOneOutputs = [kvp.Key];
                 processor._fineOutputs = [kvp.Key];
                 processor._veryFineOutputs = [kvp.Key];
                 processor._fireUpgradeTrigger = true;
+                
             }
         }
     }

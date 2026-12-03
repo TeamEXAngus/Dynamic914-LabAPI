@@ -55,6 +55,15 @@ namespace Dynamic914
 				{""type"" : ""item"", ""value"" : ""Radio"", ""rolls"" : 1},
 				{""type"" : ""items"", ""value"" : [""GrenadeFlash"", ""GunCOM15"", ""Ammo9x19""], ""rolls"" : 1},
 			]
+		},
+		{
+			""type"" : ""candy"",
+			""value"" : ""Black"",
+			""rough"" : [ {""type"" : ""candy"", ""value"" : ""Brown"", ""rolls"" : 1} ],
+			""coarse"" : [ {""type"" : ""candy"", ""value"" : ""Brown"", ""rolls"" : 1} ],
+			""oneone"" : [ {""type"" : ""candy"", ""value"" : ""Black"", ""rolls"" : 1} ],
+			""fine"" : [ {""type"" : ""candy"", ""value"" : ""Pink"", ""rolls"" : 1} ],
+			""veryfine"" : [ {""type"" : ""candy"", ""value"" : ""Pink"", ""rolls"" : 1} ]
 		}
 	]
 }";

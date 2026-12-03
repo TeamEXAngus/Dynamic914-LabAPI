@@ -41,10 +41,12 @@ namespace Dynamic914
             Instance = this;
 
             Input.RegisterInput("item", InputItem.Create);
+            Input.RegisterInput("candy", InputCandy.Create);
 
             Output.RegisterOutput("item", OutputItem.Create);
             Output.RegisterOutput("items", OutputItems.Create);
             Output.RegisterOutput("ammo", OutputAmmo.Create);
+            Output.RegisterOutput("candy", OutputCandy.Create);
 
             JSONConfig = new();
             JSONConfig.LoadRecipes();
